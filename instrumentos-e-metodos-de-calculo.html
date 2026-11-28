@@ -6,7 +6,7 @@
 <title>Instrumentos e Métodos de Cálculo | Matemática Romana</title>
 <meta name="theme-color" content="#0088cc">
 <link rel="icon" href="img/favicon.svg?v=11" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=48">
+<link rel="stylesheet" href="css/style.css?v=49">
 </head>
 <body>
 
@@ -30,7 +30,7 @@
     <ul class="topicos">
       <li><strong>Ábaco de fichas ou tabuleiro de contagem:</strong> Segundo Núñez (2003), era uma tábua retangular com linhas paralelas sobre as quais se punham pedrinhas. Cada linha representava uma ordem de grandeza e a ficha valia mais ou menos conforme a coluna. O mesmo autor insiste que seria erro imaginar que os romanos moviam as fichas mecanicamente, sem compreender a base posicional do instrumento. Segundo Ibiapina (2021), ao chegar a dez fichas numa coluna, trocavam-se por uma na coluna da esquerda; na versão simplificada, cinco fichas viravam uma ficha superior.</li>
       <li><strong>Ábaco portátil de metal:</strong> Segundo Caressa (2012), esses dispositivos eram pequenos o bastante para acompanhar viagens. Segundo Núñez (2003), há registros materiais e gráficos deles, como a imagem de um escravo que calcula num sarcófago do Museu Capitolino e a carta de Plínio, o Jovem, na qual um tribunal recorre a um ábaco para repartir uma herança.</li>
-      <li><strong>Superfícies de cera e areia:</strong> Segundo Núñez (2003), uma das acepções de ábaco era a mesa recoberta por uma fina camada de areia, usada para desenhar figuras geométricas; o poeta Persio comparava a precisão do geômetra ao traçar linhas à do poeta ao medir seus versos. A versão em cera mostrada mais abaixo é uma reconstrução didática inspirada nesse princípio de superfície que pode ser riscada e apagada.</li>
+      <li><strong>Superfície de areia:</strong> Segundo Núñez (2003), uma das acepções de ábaco era a mesa recoberta por uma fina camada de areia, usada para desenhar figuras geométricas; o poeta Persio comparava a precisão do geômetra ao traçar linhas à do poeta ao medir seus versos.</li>
     </ul>
     <p>Segundo Ibiapina (2021), operar o ábaco frequentemente envolvia duas pessoas: o operador movia as fichas e um assistente ditava o problema e registrava o resultado. Segundo Núñez (2003), representar números no ábaco é fácil, mas calcular exige memória visual, cálculo mental e aprendizado — por isso o tabuleiro medieval acrescentou linhas horizontais para manter vários números separados ao mesmo tempo.</p>
     <div class="abaco" id="abaco">
@@ -50,17 +50,8 @@
       </div>
 
       <div class="abaco-botoes">
-        <button type="button" data-ab="exemplo">Exemplo 4.537</button>
-        <button type="button" data-ab="guardar">Guardar valor</button>
-        <button type="button" data-ab="somar">Somar</button>
-        <button type="button" data-ab="subtrair">Subtrair</button>
-        <button type="button" data-ab="multiplicar">Multiplicar</button>
         <button type="button" data-ab="zerar">Zerar</button>
       </div>
-
-      <p class="abaco-memoria" id="abaco-memoria">Nenhum valor guardado.</p>
-      <p class="abaco-passo" id="abaco-passo"></p>
-      <div class="abaco-multiplicacao" id="abaco-multiplicacao" hidden></div>
 
       <h4>A simplificação do ábaco de fichas</h4>
       <p>A simplificação do ábaco de fichas consistia em reduzir a quantidade de fichas necessárias para representar determinados valores, facilitando a leitura e a organização dos números. Para isso, quando uma coluna atingia cinco fichas, essas fichas podiam ser substituídas por uma única ficha posicionada na parte superior da mesma coluna, representando o valor correspondente a cinco unidades daquela ordem. Assim, em vez de manter cinco fichas na parte inferior, utilizava-se apenas uma ficha na parte superior, enquanto as fichas restantes continuavam na parte inferior. Na imagem, por exemplo, o número 4.537 é representado com quatro fichas na parte inferior da coluna dos milhares, uma ficha na parte superior da coluna das centenas, três fichas na parte inferior das dezenas e, na coluna das unidades, uma ficha na parte superior e duas na parte inferior, totalizando sete unidades. Essa organização tornava a representação numérica mais compacta, facilitando a visualização das quantidades e a realização dos cálculos.</p>
@@ -68,76 +59,17 @@
       <h4>Como o cálculo é realizado</h4>
       <ol class="abaco-explica">
         <li>Cada coluna é uma ordem de grandeza: <strong>I</strong> = 1, <strong>X</strong> = 10, <strong>C</strong> = 100 e <strong>M</strong> = 1.000. Cada ficha vale o valor da coluna em que está e o número é a soma de todas as fichas.</li>
-        <li>No <strong>ábaco completo</strong>, para somar você monta a primeira parcela, acrescenta as fichas da segunda nas mesmas colunas — sem limpar o instrumento — e clica em <strong>Somar</strong>. O ábaco então faz os reagrupamentos: ao chegar a 10 fichas numa coluna, 10 viram 1 ficha na coluna da esquerda (o "vai um"). Enquanto as parcelas são juntadas, uma coluna pode passar de 9 fichas.</li>
+        <li>No <strong>ábaco completo</strong>, para somar você monta a primeira parcela e acrescenta as fichas da segunda nas mesmas colunas, sem limpar o instrumento. Quando uma coluna chega a 10 fichas, o operador retira 10 e coloca 1 ficha na coluna da esquerda (o "vai um"). Experimente juntar fichas e fazer essa troca clicando nas colunas.</li>
         <li>Para subtrair, retiram-se as fichas; se faltarem, troca-se 1 ficha da coluna da esquerda por 10 na coluna atual (o "empresta um").</li>
-        <li>Na <strong>simplificação</strong>, vale a mesma ideia: junte as fichas da segunda parcela às da primeira e clique em <strong>Somar</strong>. Cada grupo de 5 fichas inferiores é substituído por 1 ficha superior (que vale 5 unidades daquela ordem); ao chegar a 10, o grupo passa para a coluna da esquerda.</li>
-        <li>Para <strong>multiplicar</strong>, usa-se o método das ordens numéricas mais altas: multiplicam-se os algarismos de cada coluna de um fator pelos de cada coluna do outro, começando pelas maiores. O produto parcial é colocado na coluna <strong>m + n − 1</strong>, contando as colunas a partir das unidades (IBIAPINA, 2018, 2021). Monte o primeiro fator, clique em <strong>Guardar valor</strong> (o ábaco é limpo), monte o segundo fator e clique em <strong>Multiplicar</strong>.</li>
+        <li>Na <strong>simplificação</strong>, cada grupo de 5 fichas inferiores é substituído por 1 ficha superior (que vale 5 unidades daquela ordem); ao chegar a 10, o grupo passa para a coluna da esquerda. Tudo é feito movendo as próprias fichas.</li>
+        <li>Para <strong>multiplicar</strong>, usa-se o método das ordens numéricas mais altas: multiplicam-se os algarismos de cada coluna de um fator pelos de cada coluna do outro, começando pelas maiores. O produto parcial é colocado na coluna <strong>m + n − 1</strong>, contando as colunas a partir das unidades (IBIAPINA, 2018, 2021). Depois, os produtos parciais são juntados e reagrupados como numa soma.</li>
         <li>Uma coluna sem fichas indicava a ausência daquela ordem — por isso o ábaco dispensava o zero e a escrita posicional.</li>
       </ol>
       <p class="abaco-fonte">Método de multiplicação baseado em IBIAPINA (2018, 2021). <a href="referencias.html">Consulte a referência completa</a>.</p>
     </div>
 
-    <div class="abaco-cera" id="abaco-cera">
-      <h3>O Ábaco de Cera</h3>
-      <p>Segundo Núñez (2003), as superfícies riscáveis serviam para desenhar e registrar; adaptando essa ideia, o ábaco de cera mostrado aqui é um instrumento didático para registrar números, organizar quantidades e realizar operações matemáticas. Diferentemente do ábaco de fichas, que empregava peças móveis para representar valores, o ábaco de cera consistia em uma superfície revestida de cera, na qual os registros eram feitos por meio de um estilete, permitindo escrever, alterar e apagar representações numéricas. Sua estrutura podia ser organizada em colunas, cada uma correspondente a uma ordem do sistema numérico, como unidades, dezenas, centenas, milhares e ordens superiores.</p>
-
-      <p>A organização dessas colunas permitia que os números fossem representados de maneira ordenada, facilitando a identificação do valor de cada algarismo. Nas representações apresentadas, observa-se a utilização de símbolos romanos distribuídos conforme suas respectivas ordens numéricas, incluindo os símbolos com traço superior, utilizados para representar valores maiores. Essa disposição possibilitava estruturar os números de maneira visual, facilitando sua leitura e manipulação durante os cálculos.</p>
-
-      <p class="cera-dica">Clique na cera para escrever uma marca com o estilete; clique numa marca para apagá-la (e às de cima).</p>
-
-      <div class="cera-grade" id="cera-grade"></div>
-
-      <div class="cera-leitura">
-        <p>Número registrado: <strong id="cera-decimal">0</strong></p>
-        <p>Em números romanos: <strong id="cera-romano">&mdash;</strong></p>
-      </div>
-
-      <div class="cera-botoes">
-        <button type="button" data-cera="exemplo">Exemplo 26.460</button>
-        <button type="button" data-cera="guardar">Guardar valor</button>
-        <button type="button" data-cera="somar">Somar</button>
-        <button type="button" data-cera="subtrair">Subtrair</button>
-        <button type="button" data-cera="multiplicar">Multiplicar</button>
-        <button type="button" data-cera="zerar">Apagar tudo</button>
-      </div>
-
-      <p class="cera-memoria" id="cera-memoria">Nenhum valor guardado.</p>
-      <p class="cera-passo" id="cera-passo"></p>
-      <div class="abaco-multiplicacao" id="cera-multiplicacao" hidden></div>
-
-      <h4>Como interpretar a representação da imagem?</h4>
-      <p>O exemplo da primeira imagem representa o número 26.460.</p>
-      <p>As colunas indicam as seguintes ordens numéricas:</p>
-
-      <table class="results cera-tabela">
-        <thead>
-          <tr><th>Coluna</th><th>Valor posicional</th><th>Representação</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><span class="sobrelinha">C</span></td><td>100.000</td><td>0</td></tr>
-          <tr><td><span class="sobrelinha">X</span></td><td>10.000</td><td>2</td></tr>
-          <tr><td><span class="sobrelinha">I</span></td><td>1.000</td><td>6</td></tr>
-          <tr><td>C</td><td>100</td><td>4</td></tr>
-          <tr><td>X</td><td>10</td><td>6</td></tr>
-          <tr><td>I</td><td>1</td><td>0</td></tr>
-        </tbody>
-      </table>
-
-      <p>Assim, a leitura é realizada considerando o valor correspondente a cada coluna, resultando em 26.460. A ausência de um símbolo na coluna das unidades indica que não há unidades a acrescentar ao número.</p>
-
-      <p>Para somar na cera, registre a primeira parcela, acrescente as marcas da segunda sobre as existentes — sem apagar — e clique em <strong>Somar</strong>: o programa faz os reagrupamentos, transformando 10 marcas de uma coluna em 1 marca da coluna à esquerda. Além de somar e subtrair, a cera também pode registrar multiplicações pelo método das ordens numéricas mais altas: os produtos parciais são anotados nas colunas correspondentes e somados ao final. O botão <strong>Multiplicar</strong> mostra esse processo passo a passo, incluindo a regra <strong>m + n − 1</strong> para escolher a coluna de cada produto parcial (IBIAPINA, 2018, 2021). Para isso, registre o primeiro fator, clique em <strong>Guardar valor</strong> (a cera é limpa), registre o segundo fator e clique em <strong>Multiplicar</strong>.</p>
-
-      <p class="abaco-fonte">Método de multiplicação baseado em IBIAPINA (2018, 2021). <a href="referencias.html">Consulte a referência completa</a>.</p>
-
-      <p>Nas imagens seguintes, a disposição dos registros demonstra como a estrutura tabular permite organizar e manipular as representações numéricas, mantendo cada símbolo associado à sua respectiva ordem. A superfície de cera também oferecia a possibilidade de modificar os registros, tornando o instrumento útil para cálculos que exigiam alterações sucessivas, como operações de adição, subtração e multiplicação.</p>
-
-      <p>Dessa maneira, o ábaco de cera contribuía para a organização dos cálculos na sociedade romana, funcionando como um suporte material para o registro, a manipulação e a visualização de números. A estrutura organizada por ordens numéricas permitia realizar cálculos sem depender exclusivamente da escrita dos números em uma sequência linear, tornando o processo mais sistemático.</p>
-
-      <p class="cera-nota">Nota histórica: as imagens ilustram uma representação didática do instrumento e de seu uso. Os detalhes exatos dos procedimentos históricos podem variar conforme o modelo de ábaco e a fonte utilizada.</p>
-    </div>
-
     <h3>E a divisão?</h3>
-    <p>Segundo Martin (2006), dividir numerais romanos é possível e até mais simples do que multiplicar: o algoritmo subtrai potências de dez do divisor e o que resta é o resto da divisão. Segundo Núñez (2003), no tabuleiro de cálculo a divisão era pensada como o inverso da subtração — quantas vezes o divisor cabia no dividendo — e o operador podia deslocar o divisor uma ou mais casas para cima para subtrair de uma só vez dez, cem ou mil vezes. Os ábacos interativos desta página não implementam a divisão: ela aparece aqui apenas para mostrar que o sistema romano não era incapaz de realizá-la.</p>
+    <p>Segundo Martin (2006), dividir numerais romanos é possível e até mais simples do que multiplicar: o algoritmo subtrai potências de dez do divisor e o que resta é o resto da divisão. Segundo Núñez (2003), no tabuleiro de cálculo a divisão era pensada como o inverso da subtração — quantas vezes o divisor cabia no dividendo — e o operador podia deslocar o divisor uma ou mais casas para cima para subtrair de uma só vez dez, cem ou mil vezes. O ábaco interativo desta página não implementa a divisão: ela aparece aqui apenas para mostrar que o sistema romano não era incapaz de realizá-la.</p>
     <figure class="imagem-final">
       <img src="img/final-abaco-bronze.webp" alt="Ábaco romano de bronze">
       <figcaption>FONTE: MARTIN (2006) — ábaco romano de bronze, imagem extraída do PDF do artigo.</figcaption>
@@ -168,8 +100,7 @@
   <p>2026 - UNESPAR - Licenciatura de Matemática - Disciplina Historia da Matemática 2° Serie</p>
 </div>
 
-<script src="js/main.js?v=46"></script>
+<script src="js/main.js?v=48"></script>
 <script src="js/abaco.js?v=4"></script>
-<script src="js/cera.js?v=3"></script>
 </body>
 </html>

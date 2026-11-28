@@ -18,7 +18,6 @@ js/main.js                              Busca de palavras-chave e rodapé
 js/linha-do-tempo.js                    Linha do tempo interativa
 js/desafio.js                           Desafio de numeração romana (perguntas)
 js/abaco.js                             Ábaco de fichas (somar, subtrair e multiplicar)
-js/cera.js                              Ábaco de cera (somar, subtrair e multiplicar)
 img/favicon.svg                         Ícone da aba do navegador
 img/mapa-imperio-romano.jpg             Mapa mostrado na barra lateral
 img/numeros-romanos.webp                Imagem do desafio de numeração romana
@@ -58,34 +57,13 @@ aparece em referencias.html, com o PDF correspondente salvo na raiz.
 Os números de versão no fim dos links de CSS e JS forçam a atualização
 quando o navegador guarda uma cópia antiga dos arquivos.
 
-SOMA NOS ÁBACOS (PROCEDIMENTO DO ARTIGO)
-Para somar, monte a primeira parcela, acrescente as fichas/marcas da segunda
-parcela sobre as que já estão no instrumento — sem limpar — e clique em Somar.
-O programa só então faz os reagrupamentos (10 fichas de uma coluna viram 1 da
-coluna à esquerda; na simplificação, 5 fichas inferiores viram 1 superior).
-A subtração e a multiplicação continuam usando "Guardar valor".
-
-MULTIPLICAÇÃO NOS ÁBACOS
-Os dois ábacos têm o botão Multiplicar. O fluxo é:
-1. Monte o primeiro fator e clique em "Guardar valor" (o ábaco é limpo).
-2. Monte o segundo fator e clique em "Multiplicar".
-O quadro abaixo do ábaco mostra os produtos parciais e a regra m + n − 1,
-do método das ordens numéricas mais altas descrito por IBIAPINA (2018).
-Limites: 9.999 no ábaco de fichas (4 colunas) e 999.999 no de cera (6 colunas).
-A referência completa está em referencias.html.
-
-ARTIGOS EM PDF (FONTES)
-A pasta do site também guarda estes textos usados na pesquisa. Os links para
-abrir cada um estão em referencias.html.
-- artigo-caressa-2012-matematica-dos-romanos.pdf — Paolo Caressa, panorama da matemática romana.
-- artigo-castellanos-2023-matematica-na-roma-antiga.pdf — Castellanos Suárez, Delgadillo Dávila e Estrada Esquivel, estudo etnomatemático.
-- artigo-ibiapina-2021-abaco-romano-operacoes.pdf — Wilter Freitas Ibiapina, operações de adição, subtração e multiplicação no ábaco romano.
-- artigo-maher-makowski-2001-aritmetica-romana-fracoes.pdf — David W. Maher e John F. Makowski, aritmética romana com frações.
-- artigo-martin-2006-calculo-com-numeros-romanos.pdf — John N. Martin, cálculo com numerais romanos e o ábaco.
-- artigo-miguel-gil-matematicas-helenicas-e-romanas.pdf — Ana María Miguel Gil, o ocaso da matemática helena e a matemática em Roma.
-- artigo-nunez-2003-tabuleiro-de-calculo-romano.pdf — José María Núñez, tabuleiro de cálculo e operações com números romanos.
-- artigo-sanchez-2020-educacao-matematica-na-roma-antiga.pdf — Luis Sanchez, educação matemática na Roma antiga.
-- artigo-silva-mendes-2013-historia-e-sociologia-da-matematica.pdf — Maria Deusa Ferreira da Silva e Iran Abreu Mendes, história e sociologia da matemática.
+ÁBACO INTERATIVO
+O ábaco mostra apenas o botão Zerar, porque o instrumento histórico não tinha
+botões: as contas são feitas clicando nas fichas das colunas. Para somar, monte
+a primeira parcela e acrescente as fichas da segunda nas mesmas colunas; quando
+uma coluna chega a 10, troque 10 por 1 à esquerda. O texto da página explica
+também a subtração e o método de multiplicação das ordens mais altas, com a
+regra m + n - 1, segundo IBIAPINA (2018, 2021).
 
 PARA ADICIONAR UMA PÁGINA NOVA
 1. Copie qualquer página existente e dê um novo nome (ex.: abaco.html).
