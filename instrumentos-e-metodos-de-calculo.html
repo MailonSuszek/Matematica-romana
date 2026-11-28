@@ -6,7 +6,7 @@
 <title>Instrumentos e Métodos de Cálculo | Matemática Romana</title>
 <meta name="theme-color" content="#0088cc">
 <link rel="icon" href="img/favicon.svg?v=11" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=46">
+<link rel="stylesheet" href="css/style.css?v=48">
 </head>
 <body>
 
@@ -68,9 +68,9 @@
       <h4>Como o cálculo é realizado</h4>
       <ol class="abaco-explica">
         <li>Cada coluna é uma ordem de grandeza: <strong>I</strong> = 1, <strong>X</strong> = 10, <strong>C</strong> = 100 e <strong>M</strong> = 1.000. Cada ficha vale o valor da coluna em que está e o número é a soma de todas as fichas.</li>
-        <li>No <strong>ábaco completo</strong>, cada coluna tem até 9 fichas. Para somar, juntam-se as fichas: ao chegar a 10, trocam-se por 1 ficha na coluna da esquerda (o "vai um").</li>
+        <li>No <strong>ábaco completo</strong>, para somar você monta a primeira parcela, acrescenta as fichas da segunda nas mesmas colunas — sem limpar o instrumento — e clica em <strong>Somar</strong>. O ábaco então faz os reagrupamentos: ao chegar a 10 fichas numa coluna, 10 viram 1 ficha na coluna da esquerda (o "vai um"). Enquanto as parcelas são juntadas, uma coluna pode passar de 9 fichas.</li>
         <li>Para subtrair, retiram-se as fichas; se faltarem, troca-se 1 ficha da coluna da esquerda por 10 na coluna atual (o "empresta um").</li>
-        <li>Na <strong>simplificação</strong>, 5 fichas inferiores viram 1 ficha superior (que vale 5 unidades daquela ordem). Quando há 2 fichas superiores, elas viram 1 ficha inferior na coluna da esquerda.</li>
+        <li>Na <strong>simplificação</strong>, vale a mesma ideia: junte as fichas da segunda parcela às da primeira e clique em <strong>Somar</strong>. Cada grupo de 5 fichas inferiores é substituído por 1 ficha superior (que vale 5 unidades daquela ordem); ao chegar a 10, o grupo passa para a coluna da esquerda.</li>
         <li>Para <strong>multiplicar</strong>, usa-se o método das ordens numéricas mais altas: multiplicam-se os algarismos de cada coluna de um fator pelos de cada coluna do outro, começando pelas maiores. O produto parcial é colocado na coluna <strong>m + n − 1</strong>, contando as colunas a partir das unidades (IBIAPINA, 2018, 2021). Monte o primeiro fator, clique em <strong>Guardar valor</strong> (o ábaco é limpo), monte o segundo fator e clique em <strong>Multiplicar</strong>.</li>
         <li>Uma coluna sem fichas indicava a ausência daquela ordem — por isso o ábaco dispensava o zero e a escrita posicional.</li>
       </ol>
@@ -125,7 +125,7 @@
 
       <p>Assim, a leitura é realizada considerando o valor correspondente a cada coluna, resultando em 26.460. A ausência de um símbolo na coluna das unidades indica que não há unidades a acrescentar ao número.</p>
 
-      <p>Além de somar e subtrair, a cera também pode registrar multiplicações pelo método das ordens numéricas mais altas: os produtos parciais são anotados nas colunas correspondentes e somados ao final. O botão <strong>Multiplicar</strong> mostra esse processo passo a passo, incluindo a regra <strong>m + n − 1</strong> para escolher a coluna de cada produto parcial (IBIAPINA, 2018, 2021). Para isso, registre o primeiro fator, clique em <strong>Guardar valor</strong> (a cera é limpa), registre o segundo fator e clique em <strong>Multiplicar</strong>.</p>
+      <p>Para somar na cera, registre a primeira parcela, acrescente as marcas da segunda sobre as existentes — sem apagar — e clique em <strong>Somar</strong>: o programa faz os reagrupamentos, transformando 10 marcas de uma coluna em 1 marca da coluna à esquerda. Além de somar e subtrair, a cera também pode registrar multiplicações pelo método das ordens numéricas mais altas: os produtos parciais são anotados nas colunas correspondentes e somados ao final. O botão <strong>Multiplicar</strong> mostra esse processo passo a passo, incluindo a regra <strong>m + n − 1</strong> para escolher a coluna de cada produto parcial (IBIAPINA, 2018, 2021). Para isso, registre o primeiro fator, clique em <strong>Guardar valor</strong> (a cera é limpa), registre o segundo fator e clique em <strong>Multiplicar</strong>.</p>
 
       <p class="abaco-fonte">Método de multiplicação baseado em IBIAPINA (2018, 2021). <a href="referencias.html">Consulte a referência completa</a>.</p>
 
@@ -148,7 +148,7 @@
   <div id="sidebar">
     <form id="search" role="search" action="#" autocomplete="off">
       <label for="q">Buscar palavra-chave:</label>
-      <input id="q" name="q" type="text" placeholder="ex.: contexto">
+      <input id="q" name="q" type="text">
       <p id="search-msg"></p>
     </form>
 
@@ -168,8 +168,8 @@
   <p>2026 - UNESPAR - Licenciatura de Matemática - Disciplina Historia da Matemática 2° Serie</p>
 </div>
 
-<script src="js/main.js?v=44"></script>
-<script src="js/abaco.js?v=3"></script>
-<script src="js/cera.js?v=2"></script>
+<script src="js/main.js?v=46"></script>
+<script src="js/abaco.js?v=4"></script>
+<script src="js/cera.js?v=3"></script>
 </body>
 </html>

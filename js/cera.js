@@ -34,6 +34,10 @@
     }
   }
 
+  function rotuloSimples(i) {
+    return cols[i].sobre ? cols[i].simbolo + ' (com traço)' : cols[i].simbolo;
+  }
+
   function rotuloColuna(i) {
     return cols[i].sobre
       ? '<span class="sobrelinha">' + cols[i].simbolo + '</span>'
@@ -160,7 +164,7 @@
       var r = parseInt(marca.getAttribute('data-row'), 10);
       marcas[i] = r;
     } else {
-      marcas[i] = Math.min(9, marcas[i] + 1);
+      marcas[i] = Math.min(18, marcas[i] + 1);
     }
     limpaMultiplicacao();
     atualiza();
@@ -249,7 +253,39 @@
         return;
       }
 
-      if (acao === 'somar' || acao === 'subtrair') {
+      if (acao === 'somar') {
+        // As marcas da segunda parcela já foram escritas sobre as da primeira.
+        // Agora basta reagrupar: 10 marcas de uma coluna viram 1 à esquerda.
+        limpaMultiplicacao();
+        var antes = marcas.slice();
+        var soma = total();
+        var trocas = [];
+        var i;
+        for (i = 5; i >= 1; i--) {
+          while (marcas[i] >= 10) {
+            marcas[i] -= 10;
+            marcas[i - 1] += 1;
+            trocas.push('10 marcas em ' + rotuloSimples(i) + ' viraram 1 em ' + rotuloSimples(i - 1));
+          }
+        }
+        if (marcas[0] >= 10) {
+          marcas = antes.slice();
+          passo('O total passa de 999.999, o limite destas seis colunas.');
+          atualiza();
+          return;
+        }
+        var detalhe = trocas.length
+          ? 'Reagrupamento: ' + trocas.join('; ') + '.'
+          : 'Nenhuma coluna chegou a 10 marcas, então não houve reagrupamento.';
+        passo('Antes do reagrupamento: ' + antes.join(' | ') + ' (C̄ | X̄ | Ī | C | X | I), total ' +
+          formata(soma) + '. ' + detalhe + ' Resultado: ' + formata(soma) + '.');
+        memoria = null;
+        if (elMem) elMem.textContent = 'Nenhum valor guardado.';
+        atualiza();
+        return;
+      }
+
+      if (acao === 'subtrair') {
         limpaMultiplicacao();
         if (memoria === null) {
           passo('Primeiro registre um número e clique em "Guardar valor".');
@@ -257,7 +293,7 @@
         }
         var a = memoria;
         var bb = t;
-        var r = acao === 'somar' ? a + bb : a - bb;
+        var r = a - bb;
         if (r < 0) {
           passo('O resultado seria negativo — a representação trabalha com números naturais.');
           return;
@@ -266,26 +302,14 @@
           passo('O resultado passa de 999.999, o limite destas seis colunas.');
           return;
         }
-
         var ca = decompoe(a);
         var cb = decompoe(bb);
-        var i;
-        if (acao === 'somar') {
-          var levou = false;
-          for (i = 0; i < cols.length; i++) if (ca[i] + cb[i] >= 10) levou = true;
-          passo(formata(a) + ' + ' + formata(bb) + ' = ' + formata(r) + '. ' +
-            (levou
-              ? 'Em alguma coluna passou de 9 marcas: 10 marcas foram apagadas da cera e 1 marca foi escrita na coluna à esquerda (o "vai um").'
-              : 'Nenhuma coluna passou de 9 marcas, então bastou juntar as marcas.'));
-        } else {
-          var emprestou = false;
-          for (i = 0; i < cols.length; i++) if (ca[i] < cb[i]) emprestou = true;
-          passo(formata(a) + ' − ' + formata(bb) + ' = ' + formata(r) + '. ' +
-            (emprestou
-              ? 'Em alguma coluna faltaram marcas: 1 marca da coluna à esquerda foi apagada e 10 marcas foram escritas na coluna atual (o "empresta um").'
-              : 'Havia marcas suficientes em todas as colunas, então bastou apagar as marcas.'));
-        }
-
+        var emprestou = false;
+        for (var i = 0; i < cols.length; i++) if (ca[i] < cb[i]) emprestou = true;
+        var detalhe2 = emprestou
+          ? 'Em alguma coluna faltaram marcas: 1 marca da coluna à esquerda foi apagada e 10 marcas foram escritas na coluna atual (o "empresta um").'
+          : 'Havia marcas suficientes em todas as colunas, então bastou apagar as marcas.';
+        passo(formata(a) + ' − ' + formata(bb) + ' = ' + formata(r) + '. ' + detalhe2);
         marcas = decompoe(r);
         memoria = null;
         if (elMem) elMem.textContent = 'Nenhum valor guardado.';

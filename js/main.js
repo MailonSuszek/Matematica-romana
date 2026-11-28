@@ -119,6 +119,25 @@
     }
   }
 
+  // Guarda os elementos originais da página para poder devolvê-los quando
+  // a caixa de busca for esvaziada. Como são os mesmos nós, os eventos dos
+  // ábacos, do mapa, da timeline e do desafio continuam funcionando.
+  var conteudoSalvo = null;
+
+  function guardarConteudo() {
+    if (conteudoSalvo || !left) return;
+    conteudoSalvo = document.createDocumentFragment();
+    while (left.firstChild) conteudoSalvo.appendChild(left.firstChild);
+  }
+
+  function restaurarConteudo() {
+    if (!conteudoSalvo || !left) return;
+    while (left.firstChild) left.removeChild(left.firstChild);
+    left.appendChild(conteudoSalvo);
+    conteudoSalvo = null;
+    ajustaRodape();
+  }
+
   function showResults(q) {
     var qn = norm(q);
     var found = [];
@@ -148,25 +167,34 @@
       }
       list.appendChild(item);
     }
-    left.textContent = '';
+    guardarConteudo();
     left.appendChild(list);
+    ajustaRodape();
+  }
+
+  function marcaBusca(ativa) {
+    if (document.body) document.body.classList.toggle('busca-ativa', !!ativa);
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!norm(input.value)) {
       msg.textContent = 'Digite uma palavra na busca.';
+      marcaBusca(false);
+      restaurarConteudo();
       return;
     }
     showResults(input.value);
+    marcaBusca(true);
     msg.textContent = '';
   });
 
   input.addEventListener('input', function () {
     msg.textContent = '';
-    if (norm(input.value)) {
-      showResults(input.value);
-    }
+    var ativa = !!norm(input.value);
+    marcaBusca(ativa);
+    if (ativa) showResults(input.value);
+    else restaurarConteudo();
   });
 
   // O rodapé fica fixo na borda de baixo. O espaço em branco no final

@@ -73,6 +73,7 @@ img { max-width: 100%; }
 #archnavbarlist a { color: #999; overflow-wrap: anywhere; }
 #archnavbarlist a:hover { color: #fff; text-decoration: underline; }
 #archnavbarlist a[aria-current="page"] { color: #fff; }
+body.busca-ativa #archnavbarlist a[aria-current="page"] { color: #999; }
 
 /* ---------- conteúdo ---------- */
 #content {
@@ -554,7 +555,13 @@ ol.abaco-explica li { margin-bottom: 0.55em; }
 .search-results { margin: 0 0 1em; padding-left: 1.4em; }
 .search-results li { margin: 0.5em 0; }
 .search-result-text { font-size: 0.85em; color: #555; margin: 0.1em 0 0; }
-.search-hl { background: #e8f0ff; border-radius: 3px; color: #0055aa; font-weight: 700; padding: 0 1px; }
+.search-hl {
+  background: #ffe066;
+  border-radius: 3px;
+  color: #111 !important;
+  font-weight: 700;
+  padding: 0 2px;
+}
 
 /* ---------- mapa mental ---------- */
 .mm-controles {

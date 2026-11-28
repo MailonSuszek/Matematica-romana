@@ -36,9 +36,7 @@ img/final-groma.webp                   Imagem final de A Matemática em Roma
 img/final-ordens-abaco.webp            Imagem final de Sistema de Numeração
 img/final-abaco-bronze.webp            Imagem final de Instrumentos e Métodos
 img/final-heron.webp                   Imagem final de Experiência Matemática
-img/final-medalhao.webp                Imagem final da Linha do Tempo
 img/final-papiro.webp                  Imagem final de Referências
-img/final-panteao.webp                 Imagem final de Sobre o site
 document.pdf                            Artigo de Ibiapina (2018) usado na multiplicação
 experiencia.m4a                         Áudio da página Experiência Matemática
 
@@ -59,6 +57,13 @@ no corpo do texto no formato "segundo [autor] (ano)" e toda obra citada
 aparece em referencias.html, com o PDF correspondente salvo na raiz.
 Os números de versão no fim dos links de CSS e JS forçam a atualização
 quando o navegador guarda uma cópia antiga dos arquivos.
+
+SOMA NOS ÁBACOS (PROCEDIMENTO DO ARTIGO)
+Para somar, monte a primeira parcela, acrescente as fichas/marcas da segunda
+parcela sobre as que já estão no instrumento — sem limpar — e clique em Somar.
+O programa só então faz os reagrupamentos (10 fichas de uma coluna viram 1 da
+coluna à esquerda; na simplificação, 5 fichas inferiores viram 1 superior).
+A subtração e a multiplicação continuam usando "Guardar valor".
 
 MULTIPLICAÇÃO NOS ÁBACOS
 Os dois ábacos têm o botão Multiplicar. O fluxo é:

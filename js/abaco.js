@@ -111,11 +111,13 @@
       html += '<span class="abaco-valor">' + formata(cols[i].valor) + '</span>';
 
       if (modo === 'simplificado') {
-        var temTopo = c >= 5;
+        var tops = Math.min(3, Math.floor(c / 5));
         var baixas = c % 5;
-        html += '<button type="button" class="abaco-superior' + (temTopo ? ' com-ficha' : '') +
+        var topFichas = '';
+        for (var q = 0; q < tops; q++) topFichas += '<span class="abaco-ficha ficha-topo"></span>';
+        html += '<button type="button" class="abaco-superior' + (tops ? ' com-ficha' : '') +
           '" data-col="' + i + '" data-sup="1" aria-label="Ficha superior (5) em ' + cols[i].nome + '">' +
-          (temTopo ? '<span class="abaco-ficha ficha-topo"></span>' : '') + '</button>';
+          topFichas + '</button>';
         html += '<span class="abaco-valor">5</span>';
         html += '<div class="abaco-trilho">';
         for (r = 0; r < 4; r++) {
@@ -126,7 +128,7 @@
         html += '</div>';
       } else {
         html += '<div class="abaco-trilho">';
-        for (r = 0; r < 9; r++) {
+        for (r = 0; r < Math.max(9, Math.min(19, c + 1)); r++) {
           html += '<button type="button" class="abaco-slot" data-col="' + i + '" data-row="' + r +
             '" aria-label="Ficha em ' + cols[i].nome + ', posição ' + (r + 1) + '">' +
             (r < c ? '<span class="abaco-ficha"></span>' : '') + '</button>';
@@ -162,16 +164,16 @@
     var i = parseInt(alvo.getAttribute('data-col'), 10);
 
     if (alvo.getAttribute('data-sup')) {
-      contas[i] = contas[i] >= 5 ? contas[i] - 5 : Math.min(9, contas[i] + 5);
+      contas[i] = contas[i] >= 5 ? contas[i] - 5 : Math.min(18, contas[i] + 5);
     } else {
       var r = parseInt(alvo.getAttribute('data-row'), 10);
       if (modo === 'completo') {
-        contas[i] = (r < contas[i]) ? r : r + 1;
+        contas[i] = Math.min(18, (r < contas[i]) ? r : r + 1);
       } else {
-        var topo = contas[i] >= 5 ? 5 : 0;
+        var topo = Math.floor(contas[i] / 5) * 5;
         var baixas = contas[i] - topo;
         var novas = (r < baixas) ? r : r + 1;
-        contas[i] = Math.min(9, topo + novas);
+        contas[i] = Math.min(18, topo + novas);
       }
     }
     limpaMultiplicacao();
@@ -284,7 +286,42 @@
         return;
       }
 
-      if (acao === 'somar' || acao === 'subtrair') {
+      if (acao === 'somar') {
+        // Procedimento do artigo: as fichas da segunda parcela já foram
+        // acrescentadas às da primeira; agora apenas reagrupamos as colunas.
+        limpaMultiplicacao();
+        var antes = contas.slice();
+        var soma = total();
+        var trocas = [];
+        var i;
+        for (i = 3; i >= 1; i--) {
+          while (contas[i] >= 10) {
+            contas[i] -= 10;
+            contas[i - 1] += 1;
+            trocas.push('10 fichas em ' + cols[i].letra + ' viraram 1 em ' + cols[i - 1].letra);
+          }
+        }
+        if (contas[0] >= 10) {
+          contas = antes.slice();
+          passo('O total passa de 9.999, o limite deste ábaco de quatro colunas.');
+          atualiza();
+          return;
+        }
+        var detalhe = trocas.length
+          ? 'Reagrupamento: ' + trocas.join('; ') + '.'
+          : 'Nenhuma coluna chegou a 10 fichas, então não houve reagrupamento.';
+        if (modo === 'simplificado') {
+          detalhe += ' Na simplificação, cada grupo de 5 fichas inferiores é substituído por 1 ficha superior.';
+        }
+        passo('Antes do reagrupamento: ' + antes.join(' | ') + ' (M | C | X | I), total ' +
+          formata(soma) + '. ' + detalhe + ' Resultado: ' + formata(soma) + ' (' + romano(soma) + ').');
+        memoria = null;
+        if (elMem) elMem.textContent = 'Nenhum valor guardado.';
+        atualiza();
+        return;
+      }
+
+      if (acao === 'subtrair') {
         limpaMultiplicacao();
         if (memoria === null) {
           passo('Primeiro monte um número e clique em "Guardar valor".');
@@ -292,7 +329,7 @@
         }
         var a = memoria;
         var bb = t;
-        var r = acao === 'somar' ? a + bb : a - bb;
+        var r = a - bb;
         if (r < 0) {
           passo('O resultado seria negativo — o ábaco de fichas trabalha com números naturais.');
           return;
@@ -301,28 +338,15 @@
           passo('O resultado passa de 9.999, o limite deste ábaco de quatro colunas.');
           return;
         }
-
         var ca = decompoe(a);
         var cb = decompoe(bb);
-        var i;
-        if (acao === 'somar') {
-          var levou = false;
-          for (i = 0; i < 4; i++) if (ca[i] + cb[i] >= 10) levou = true;
-          var detalhe = modo === 'simplificado'
-            ? 'Nas colunas que passaram de 9, 5 fichas inferiores viraram 1 ficha superior (5 + 5 viraram 1 ficha inferior na coluna da esquerda).'
-            : 'Em alguma coluna passou de 9 fichas: 10 fichas foram trocadas por 1 ficha na coluna da esquerda (o "vai um").';
-          passo(formata(a) + ' + ' + formata(bb) + ' = ' + formata(r) + ' (' + romano(r) + '). ' +
-            (levou ? detalhe : 'Nenhuma coluna passou de 9 fichas, então não foi preciso trocar fichas.'));
-        } else {
-          var emprestou = false;
-          for (i = 0; i < 4; i++) if (ca[i] < cb[i]) emprestou = true;
-          var detalhe2 = modo === 'simplificado'
-            ? 'Em alguma coluna faltaram fichas: 1 ficha da coluna da esquerda foi trocada por 2 fichas superiores (5 + 5) na coluna atual (o "empresta um").'
-            : 'Em alguma coluna faltaram fichas: 1 ficha da coluna da esquerda foi trocada por 10 na coluna atual (o "empresta um").';
-          passo(formata(a) + ' − ' + formata(bb) + ' = ' + formata(r) + ' (' + romano(r) + '). ' +
-            (emprestou ? detalhe2 : 'Havia fichas suficientes em todas as colunas, então bastou retirá-las.'));
-        }
-
+        var emprestou = false;
+        for (var i = 0; i < 4; i++) if (ca[i] < cb[i]) emprestou = true;
+        var detalhe2 = modo === 'simplificado'
+          ? 'Em alguma coluna faltaram fichas: 1 ficha da coluna da esquerda foi trocada por 2 fichas superiores (5 + 5) na coluna atual (o "empresta um").'
+          : 'Em alguma coluna faltaram fichas: 1 ficha da coluna da esquerda foi trocada por 10 na coluna atual (o "empresta um").';
+        passo(formata(a) + ' − ' + formata(bb) + ' = ' + formata(r) + ' (' + romano(r) + '). ' +
+          (emprestou ? detalhe2 : 'Havia fichas suficientes em todas as colunas, então bastou retirá-las.'));
         contas = decompoe(r);
         memoria = null;
         if (elMem) elMem.textContent = 'Nenhum valor guardado.';
